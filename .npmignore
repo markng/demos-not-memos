@@ -12,7 +12,9 @@ coverage/
 output/
 reports/
 scripts/
-assets/
+# Ship only the original offline click; other effects still come from ElevenLabs.
+assets/sounds/*
+!assets/sounds/click.mp3
 
 # Config files
 tsconfig.json

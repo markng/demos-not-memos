@@ -20,7 +20,7 @@ A TypeScript DSL for creating narrated demo videos with synchronized voiceover u
 
 - **Node.js** 18.0.0 or higher
 - **ffmpeg** and **ffprobe** (for audio/video processing)
-- **ElevenLabs API key** (set as `ELEVENLABS_API_KEY` environment variable)
+- **ElevenLabs API key** (set as `ELEVENLABS_API_KEY` environment variable) for narration and keypress sounds. Click sounds need no key.
 
 ```bash
 # macOS
@@ -248,6 +248,8 @@ When `sounds: true` in config, `demo.page` returns this wrapper. All standard Pa
 
 - `click(selector)` - Records a click sound
 - `type(selector, text)` - Records a keypress for each character
+
+The click sound ships with the package (`assets/sounds/click.mp3`, an original locally synthesised sound; see `assets/sounds/CLICK-PROVENANCE.md`), so a demo that only clicks needs no API key or network access. Keypress sounds are still generated with ElevenLabs on first use.
 
 ```typescript
 const demo = new NarratedDemo({
