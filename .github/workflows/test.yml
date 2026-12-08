@@ -39,6 +39,9 @@ jobs:
       - name: Run tests
         run: npm test
 
+      - name: Test packed production consumer offline
+        run: npm run test:package
+
       - name: Run tests with coverage
         run: npm run test:coverage
         if: matrix.node-version == 20

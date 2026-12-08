@@ -15,17 +15,18 @@
     "test:mutation": "stryker run",
     "lint": "eslint src --ext .ts",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run build && npm test"
+    "prepublishOnly": "npm run build && npm test",
+    "test:package": "npm run build && node scripts/test-packed.cjs"
   },
   "dependencies": {
     "elevenlabs": "^1.0.0",
     "playwright": "^1.40.0",
-    "commander": "^12.0.0"
+    "commander": "^12.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.3.0"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
-    "typescript": "^5.3.0",
-    "ts-node": "^10.9.0",
     "@stryker-mutator/core": "^8.0.0",
     "@stryker-mutator/typescript-checker": "^8.0.0",
     "@stryker-mutator/jest-runner": "^8.0.0",
