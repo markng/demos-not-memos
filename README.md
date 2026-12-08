@@ -352,6 +352,35 @@ npm run build
 node dist/cli.js narrate --script demos/my-demo.ts
 ```
 
+### Installed CLI (including offline script execution)
+
+In a project with `demos-not-memos` installed, run the installed binary directly:
+
+```bash
+./node_modules/.bin/demos-not-memos narrate --script ./my-demo.ts
+# Verify that script startup does not fetch npm packages:
+npm_config_offline=true ./node_modules/.bin/demos-not-memos narrate --script ./my-demo.ts
+```
+
+The CLI ships its TypeScript runner as a production dependency and launches it
+with the current Node executable, without `npx` or a global `ts-node`. Scripts
+honor normal ts-node project discovery (from the script directory) and
+`TS_NODE_PROJECT`. Only when no consumer project is selected or discovered does
+the CLI supply CommonJS/Node resolution targeting ES2022 as defaults; imported
+local TypeScript files work too. Use an async function
+for scripts that await demo operations (as in the examples).
+
+This makes **script execution** independent of the npm registry after installation;
+it does not make ElevenLabs narration offline. Normal narration still uses
+ElevenLabs and needs credentials/network access, and video recording still needs
+Playwright browsers and FFmpeg. Set the video output in the script's
+`NarratedDemo({ output: './output/demo.mp4', ... })` configuration as before.
+
+Maintainers can run `npm run test:package` to build, pack, and test a fresh
+production-only consumer outside the checkout. It runs the real installed CLI
+with an empty npm cache in offline mode, writing a synthetic JSON output without
+launching browsers, downloading models, or calling a narration service.
+
 ## Example Scripts
 
 ### Simple Demo
